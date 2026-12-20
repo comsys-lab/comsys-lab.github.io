@@ -17,7 +17,8 @@
 #intro h1{line-height:1.2}
 #intro svg{font-weight:700}
 #intro *{box-sizing:border-box}
-#intro{margin:0;color:white;background:linear-gradient(105deg,#212638ed,#282f47e8),url(images/bg.jpg) center/cover no-repeat #262e43;font:17px/1.55 Arial,sans-serif}
+#intro{margin:0;color:white;background:linear-gradient(to bottom,rgba(46,49,65,0) calc(100% - 150px),#2e3141 100%),linear-gradient(105deg,#212638ed,#282f47e8),url(images/bg.jpg) center/cover no-repeat #262e43;font:17px/1.55 Arial,sans-serif}
+#intro + #wrapper > .wrapper::before{background:#2e3141;box-shadow:0 -1px #2e3141,0 1px #2e3141}
 #intro header,#intro main,#intro footer{width:min(88%,1260px);margin:auto}
 #intro header,#intro nav,#intro footer{display:flex;align-items:center;justify-content:space-between}
 #intro header{padding:28px 0;border-bottom:1px solid #ffffff26}
