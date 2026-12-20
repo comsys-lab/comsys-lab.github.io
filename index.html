@@ -33,7 +33,16 @@
 #intro h1{font-size:clamp(25px,3.28vw,47px);line-height:1.2;letter-spacing:.046em;margin:20px 0 25px}
 #intro p{color:#ccd5e5;margin:0 0 26px;font-size:16px}
 #intro article{max-width:510px;border-top:1px solid #ffffff30;padding-top:23px;font-size:18px;color:#ebf0fa}
-#intro svg{width:110%;margin-left:-6%;animation:appear 2s ease-out}
+#intro svg{width:110%;margin-left:-6%;display:block}
+#intro .lab-figure{margin:0;min-width:0}
+@media(prefers-reduced-motion:no-preference){
+  .wait-figure #intro .lab-figure{opacity:0}
+  .show-figure #intro .lab-figure{animation:lab-reveal 2s ease-in-out .18s both}
+}
+@keyframes lab-reveal{
+  from{opacity:0;transform:translateY(26px) scale(.96)}
+  to{opacity:1;transform:translateY(0) scale(1)}
+}
 #intro footer{padding:26px 0 40px;border-top:1px solid #ffffff38;gap:30px}
 #intro footer a{font:inherit;letter-spacing:normal;text-transform:none;color:#9de4f9;text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
 #intro footer div{font-size:16px}
@@ -65,6 +74,42 @@ to{stroke-dashoffset:-108}
 #intro a:focus-visible{outline:2px solid #91edff;outline-offset:4px}
 @media(max-width:360px){#intro nav{gap:8px}#intro nav a{font-size:9px}}
 </style>
+<script>
+(function () {
+  if (!('IntersectionObserver' in window)) return;
+  const root = document.documentElement;
+  function prepare() {
+    root.classList.remove('show-figure');
+    root.classList.add('wait-figure');
+  }
+  function start() {
+    const figure = document.querySelector('#intro .lab-figure');
+    if (!figure) return;
+    const observer = new IntersectionObserver(entries => {
+      if (entries[entries.length - 1].intersectionRatio < 0.35 || document.hidden) return;
+      observer.disconnect();
+      document.removeEventListener('visibilitychange', watch);
+      requestAnimationFrame(() => requestAnimationFrame(() => {
+        root.classList.replace('wait-figure', 'show-figure');
+      }));
+    }, {threshold: 0.35});
+    function watch() {
+      observer.disconnect();
+      if (!document.hidden) observer.observe(figure);
+    }
+    document.addEventListener('visibilitychange', watch);
+    watch();
+  }
+  prepare();
+  document.addEventListener('DOMContentLoaded', start, {once:true});
+  window.addEventListener('pageshow', event => {
+    if (event.persisted && root.classList.contains('show-figure')) {
+      prepare();
+      start();
+    }
+  });
+})();
+</script>
 </head>
 	<body>
 
@@ -89,6 +134,7 @@ to{stroke-dashoffset:-108}
 <p>School of Electrical Engineering<br>Department of Semiconductor Engineering</p>
 <article>We co-design computer architecture and system software for energy-efficient AI datacenters and mobile systems.</article>
 </section>
+<figure class="lab-figure">
 <svg viewBox="0 0 685 540" role="img" aria-label="AI datacenter and mobile system connected to a shared illustration of AI workloads, system software, and hardware" stroke-linejoin="round" font-family="Raleway,Arial">
 <defs>
 <radialGradient id="light">
@@ -662,6 +708,7 @@ to{stroke-dashoffset:-108}
 <text x="56" y="116" font-size="17" text-anchor="middle" fill="#ffceab">SoC</text>
 </g>
 </svg>
+</figure>
 </main>
 <footer>
 <div>We are recruiting Ph.D. and integrated M.S./Ph.D. students. If you are interested, please contact Prof. Yunho Oh.</div>
